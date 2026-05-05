@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Ponto">
+    <meta name="theme-color" content="#064e3b">
+
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23065f46'/><circle cx='50' cy='50' r='35' fill='none' stroke='white' stroke-width='6'/><path d='M50 25 V50 H70' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23065f46'/><circle cx='50' cy='50' r='35' fill='none' stroke='white' stroke-width='6'/><path d='M50 25 V50 H70' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/></svg>">
+
+    <title>Ponto Pro</title>
+    
+    <style>
+        :root {
+            --verde-fundo: #064e3b;
+            --verde-card: #065f46;
+            --verde-claro: #10b981;
+            --branco: #f0fdf4;
+            --vermelho: #ef4444;
+            --amarelo: #f59e0b;
+        }
+
+        body { 
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: var(--verde-fundo); 
+            color: var(--branco); 
+            margin: 0; 
+            padding: env(safe-area-inset-top) 20px 40px 20px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; box-sizing: border-box;
+        }
+
+        .app-container {
+            width: 100%; max-width: 400px;
+            background: var(--verde-card);
+            border-radius: 30px; padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin-top: 10px; box-sizing: border-box;
+        }
+
+        h2 { text-align: center; font-weight: 300; margin: 0 0 20px 0; }
+
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 11px; color: var(--verde-claro); margin-bottom: 6px; font-weight: 800; text-transform: uppercase; }
+        
+        input, select {
+            width: 100%; padding: 15px;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; color: white;
+            font-size: 16px; box-sizing: border-box; outline: none;
+        }
+
+        select option { background: var(--verde-card); color: white; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 25px; }
+        
+        button {
+            width: 100%; padding: 18px; border: none; border-radius: 18px;
+            font-weight: bold; font-size: 13px; text-transform: uppercase;
+            cursor: pointer; color: white; transition: 0.2s;
+        }
+
+        .btn-salvar { background: linear-gradient(135deg, #059669, #10b981); }
+        .btn-corrigir { background: var(--amarelo); color: #000; }
+        .btn-ver { background: #374151; }
+        .btn-txt { background: #4f46e5; }
+        .btn-limpar { background: transparent; border: 1px solid var(--vermelho); color: var(--vermelho); margin-top: 10px; font-size: 11px; }
+
+        #area-relatorio {
+            width: 100%; margin-top: 25px;
+            background: rgba(0,0,0,0.2); border-radius: 20px;
+            display: none; overflow-x: auto;
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th { padding: 12px; color: var(--verde-claro); border-bottom: 2px solid rgba(255,255,255,0.1); }
+        td { padding: 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .ausencia { color: var(--amarelo); font-style: italic; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h2>Ponto Digital</h2>
+        
+        <div class="input-group">
+            <label>Funcionário</label>
+            <input type="text" id="nome" placeholder="Seu nome">
+        </div>
+
+        <div class="grid">
+            <div class="input-group">
+                <label>Data</label>
+                <input type="date" id="data">
+            </div>
+            <div class="input-group">
+                <label>Justificativa/Evento</label>
+                <select id="justificativa">
+                    <option value="">Trabalhado</option>
+                    <option value="Atestado">Atestado Médico</option>
+                    <option value="INSS">INSS / Afastamento</option>
+                    <option value="Paternidade">At. Paternidade</option>
+                    <option value="Feriado">Feriado</option>
+                    <option value="Falta">Falta Justificada</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="campos-horas">
+            <div class="grid">
+                <div class="input-group"><label>Entrada</label><input type="time" id="e1"></div>
+                <div class="input-group"><label>S. Almoço</label><input type="time" id="s1"></div>
+                <div class="input-group"><label>V. Almoço</label><input type="time" id="e2"></div>
+                <div class="input-group"><label>Saída</label><input type="time" id="s2"></div>
+            </div>
+        </div>
+
+        <div class="btn-stack">
+            <button class="btn-salvar" onclick="salvar()">Registrar</button>
+            <button class="btn-corrigir" onclick="corrigir()">Corrigir Última</button>
+            <button class="btn-ver" onclick="exibir()">Relatório</button>
+            <button class="btn-txt" onclick="exportar()">Exportar TXT</button>
+            <button class="btn-limpar" onclick="limpar()">Limpar Tudo</button>
+        </div>
+
+        <div id="area-relatorio">
+            <table>
+                <thead><tr><th>Data</th><th>Horários / Justificativa</th></tr></thead>
+                <tbody id="corpo-tabela"></tbody>
+            </table>
+        </div>
+    </div>
+
+<script>
+    document.getElementById('data').valueAsDate = new Date();
+
+    // Esconde horas se houver justificativa
+    document.getElementById('justificativa').addEventListener('change', function() {
+        const display = this.value === "" ? "block" : "none";
+        document.getElementById('campos-horas').style.display = display;
+    });
+
+    function salvar() {
+        const j = document.getElementById('justificativa').value;
+        const dados = {
+            n: document.getElementById('nome').value || "Usuário",
+            d: document.getElementById('data').value,
+            j: j,
+            e: j ? "" : document.getElementById('e1').value || "--:--",
+            s1: j ? "" : document.getElementById('s1').value || "--:--",
+            e2: j ? "" : document.getElementById('e2').value || "--:--",
+            s: j ? "" : document.getElementById('s2').value || "--:--"
+        };
+
+        if(!dados.d) return alert("Data obrigatória!");
+        
+        let lista = JSON.parse(localStorage.getItem('ponto_v5_db') || '[]');
+        lista.push(dados);
+        localStorage.setItem('ponto_v5_db', JSON.stringify(lista));
+        alert("Salvo!");
+        if(document.getElementById('area-relatorio').style.display === 'block') exibir();
+    }
+
+    function exibir() {
+        const lista = JSON.parse(localStorage.getItem('ponto_v5_db') || '[]');
+        const corpo = document.getElementById('corpo-tabela');
+        corpo.innerHTML = '';
+        if(lista.length === 0) return document.getElementById('area-relatorio').style.display = 'none';
+
+        lista.forEach(i => {
+            const dataFmt = i.d.split('-').reverse().slice(0,2).join('/');
+            const conteudo = i.j ? `<span class="ausencia">${i.j}</span>` : `${i.e} | ${i.s1} | ${i.e2} | ${i.s}`;
+            corpo.innerHTML += `<tr><td>${dataFmt}</td><td>${conteudo}</td></tr>`;
+        });
+        document.getElementById('area-relatorio').style.display = 'block';
+    }
+
+    function corrigir() {
+        let lista = JSON.parse(localStorage.getItem('ponto_v5_db') || '[]');
+        if(lista.length === 0) return alert("Vazio.");
+        const u = lista.pop();
+        document.getElementById('nome').value = u.n;
+        document.getElementById('data').value = u.d;
+        document.getElementById('justificativa').value = u.j;
+        document.getElementById('e1').value = u.e;
+        document.getElementById('s1').value = u.s1;
+        document.getElementById('e2').value = u.e2;
+        document.getElementById('s2').value = u.s;
+        localStorage.setItem('ponto_v5_db', JSON.stringify(lista));
+        document.getElementById('campos-horas').style.display = u.j ? "none" : "block";
+        alert("Ajuste agora!");
+        exibir();
+    }
+
+    function exportar() {
+        const lista = JSON.parse(localStorage.getItem('ponto_v5_db') || '[]');
+        if(lista.length === 0) return;
+        let txt = "RELATÓRIO DE PONTO\n\n";
+        lista.forEach(i => {
+            const linha = i.j ? `EVENTO: ${i.j}` : `HORAS: ${i.e} - ${i.s1} - ${i.e2} - ${i.s}`;
+            txt += `DATA: ${i.d} | NOME: ${i.n}\n${linha}\n------------------\n`;
+        });
+        const blob = new Blob([txt], {type: 'text/plain'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'ponto_completo.txt';
+        link.click();
+    }
+
+    function limpar() {
+        if(confirm("Apagar tudo?")) { localStorage.removeItem('ponto_v5_db'); location.reload(); }
+    }
+</script>
+
+</body>
+</html>
